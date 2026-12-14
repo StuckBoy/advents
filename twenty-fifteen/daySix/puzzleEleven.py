@@ -27,18 +27,13 @@ if __name__ == '__main__':
         # Extract coordinates from the line
         coords = re.findall(r'\d{1,3}', command)
 
-        # Process action on coordinates
-        if actions[action_count] == 'turn on': # Set to "On"
-            for horiz_pos in range(int(coords[coords_count]), int(coords[coords_count+2])+1):
-                for vert_pos in range(int(coords[coords_count+1]), int(coords[coords_count+3])+1):
-                    grid[(horiz_pos,vert_pos)] = 1
-        elif actions[action_count] == 'turn off': # Set to "Off"
-            for horiz_pos in range(int(coords[coords_count]), int(coords[coords_count+2])+1):
-                for vert_pos in range(int(coords[coords_count+1]), int(coords[coords_count+3])+1):
-                    grid[(horiz_pos,vert_pos)] = -1
-        else: # Invert the current value
-            for horiz_pos in range(int(coords[coords_count]), int(coords[coords_count+2])+1):
-                for vert_pos in range(int(coords[coords_count+1]), int(coords[coords_count+3])+1):
+        for horiz_pos in range(int(coords[coords_count]), int(coords[coords_count + 2]) + 1):
+            for vert_pos in range(int(coords[coords_count + 1]), int(coords[coords_count + 3]) + 1):
+                if actions[action_count] == 'turn on':
+                    grid[(horiz_pos, vert_pos)] = 1
+                elif actions[action_count] == 'turn off':
+                    grid[(horiz_pos, vert_pos)] = -1
+                else:
                     grid[(horiz_pos, vert_pos)] = grid[(horiz_pos, vert_pos)] * -1
         action_count += 1
         coords_count += 4
